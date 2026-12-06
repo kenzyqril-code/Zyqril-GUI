@@ -607,7 +607,7 @@ LT.Size = UDim2.new(1, -30, 0, 24)
 LT.Position = UDim2.new(0, 15, 0, 18)
 LT.BackgroundTransparency = 1
 LT.Text = LTitle
-LT.TextColor3 = Color3.fromRGB(255, 211, 105)
+LT.TextColor3 = Color3.fromRGB(255, 255, 255)
 LT.TextTransparency = 1
 LT.TextSize = 25
 LT.Font = Enum.Font.FredokaOne
@@ -615,19 +615,31 @@ LT.TextXAlignment = Enum.TextXAlignment.Left
 LT.ZIndex = 2
 LT.Parent = LoadingFrame
 
+local LTStroke = Instance.new("UIStroke")
+LTStroke.Color = Color3.fromRGB(80, 80, 80)
+LTStroke.Thickness = 1.5
+LTStroke.Transparency = 1
+LTStroke.Parent = LT
+
 local LS = Instance.new("TextLabel")
 LS.Name = "LoadingSubtitle"
 LS.Size = UDim2.new(1, -30, 0, 16)
 LS.Position = UDim2.new(0, 15, 0, 46)
 LS.BackgroundTransparency = 1
 LS.Text = LSub
-LS.TextColor3 = Color3.fromRGB(255, 255, 255)
+LS.TextColor3 = Color3.fromRGB(50, 140, 240)
 LS.TextTransparency = 1
 LS.TextSize = 15
 LS.Font = Enum.Font.FredokaOne
 LS.TextXAlignment = Enum.TextXAlignment.Left
 LS.ZIndex = 2
 LS.Parent = LoadingFrame
+
+local LSStroke = Instance.new("UIStroke")
+LSStroke.Color = Color3.fromRGB(20, 80, 160)
+LSStroke.Thickness = 1.5
+LSStroke.Transparency = 1
+LSStroke.Parent = LS
 
 if Main then 
     Main.Visible = false 
@@ -655,9 +667,11 @@ task.spawn(function()
 
     task.wait(0.12)
     TweenService:Create(LT, fadeInfo, {TextTransparency = 0}):Play()
+    TweenService:Create(LTStroke, fadeInfo, {Transparency = 0.2}):Play()
     
     task.wait(0.08)
     TweenService:Create(LS, fadeInfo, {TextTransparency = 0}):Play()
+    TweenService:Create(LSStroke, fadeInfo, {Transparency = 0.2}):Play()
 
     local floatUp = TweenService:Create(LoadingFrame, TweenInfo.new(2.0, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), {
         Position = UDim2.new(0.5, 0, 0.45, -6)
@@ -672,7 +686,9 @@ task.spawn(function()
     floatDown.Completed:Wait()
 
     TweenService:Create(LT, fadeInfo, {TextTransparency = 1}):Play()
+    TweenService:Create(LTStroke, fadeInfo, {Transparency = 1}):Play()
     TweenService:Create(LS, fadeInfo, {TextTransparency = 1}):Play()
+    TweenService:Create(LSStroke, fadeInfo, {Transparency = 1}):Play()
     TweenService:Create(FrameStroke, fadeInfo, {Transparency = 1}):Play()
     
     local frameCollapse = TweenService:Create(LoadingFrame, frameCloseInfo, {
@@ -879,20 +895,26 @@ Container.Parent = Main
         TweenService:Create(Line3, TweenInfo.new(0.2), {BackgroundColor3 = TargetColor}):Play()
     end)
 
- -- [[ TOP BAR NAME OR TITLE ]] --
+   -- [[ TOP BAR NAME OR TITLE ]] --
     local Title = Instance.new("TextLabel")
     Title.Name = "Title"
     Title.Size = UDim2.new(0, 0, 1, 0)
     Title.Position = UDim2.new(0, 15, 0, 0)
     Title.BackgroundTransparency = 1
     Title.Text = Name
-    Title.TextColor3 = Settings.Text
+    Title.TextColor3 = Color3.fromRGB(255, 255, 255)
     Title.Font = Enum.Font.FredokaOne
     Title.TextSize = 16
     Title.TextXAlignment = Enum.TextXAlignment.Left
     Title.AutomaticSize = Enum.AutomaticSize.X
     Title.ZIndex = 101
     Title.Parent = TopBar
+
+    local TitleStroke = Instance.new("UIStroke")
+    TitleStroke.Color = Color3.fromRGB(80, 80, 80)
+    TitleStroke.Thickness = 1.5
+    TitleStroke.Transparency = 0.2
+    TitleStroke.Parent = Title
 
    -- [[ AUTHOR LABEL ]] --
     local AuthorLabel = Instance.new("TextLabel")
@@ -901,12 +923,18 @@ Container.Parent = Main
     AuthorLabel.Position = UDim2.new(0, 25, 0, 0)
     AuthorLabel.BackgroundTransparency = 1
     AuthorLabel.Text = "by Zyqril"
-    AuthorLabel.TextColor3 = Color3.fromRGB(246, 174, 65)
+    AuthorLabel.TextColor3 = Color3.fromRGB(50, 140, 240)
     AuthorLabel.Font = Enum.Font.FredokaOne
     AuthorLabel.TextSize = 12
     AuthorLabel.TextXAlignment = Enum.TextXAlignment.Left
     AuthorLabel.ZIndex = 101
     AuthorLabel.Parent = TopBar
+
+    local AuthorStroke = Instance.new("UIStroke")
+    AuthorStroke.Color = Color3.fromRGB(20, 80, 160)
+    AuthorStroke.Thickness = 1.5
+    AuthorStroke.Transparency = 0.2
+    AuthorStroke.Parent = AuthorLabel
 
     local function updateAuthorPosition()
         local textSize = TextService:GetTextSize(Title.Text, Title.TextSize, Title.Font, Vector2.new(1000, 30))
@@ -1342,6 +1370,12 @@ function WindowMethods:CreateTab(TabName, ImageID)
     TabPadding.PaddingBottom = UDim.new(0, 5)
     TabPadding.Parent = TabBtn
 
+    local TabTextStroke = Instance.new("UIStroke")
+    TabTextStroke.Color = Color3.fromRGB(120, 50, 0)
+    TabTextStroke.Thickness = 1.5
+    TabTextStroke.Transparency = 1
+    TabTextStroke.Parent = TabBtn
+
     local TabIcon = Instance.new("ImageLabel")
     TabIcon.Size = UDim2.new(0, 20, 0, 20)
     TabIcon.Position = UDim2.new(0, -28, 0.5, -10)
@@ -1382,6 +1416,11 @@ function WindowMethods:CreateTab(TabName, ImageID)
         for _, tab in pairs(AllTabs) do
             tab.Page.Visible = false
             TweenService:Create(tab.Button, TweenInfo.new(0.2), {TextColor3 = Color3.fromRGB(150, 150, 150)}):Play()
+            for _, child in ipairs(tab.Button:GetChildren()) do
+                if child:IsA("UIStroke") then
+                    TweenService:Create(child, TweenInfo.new(0.2), {Transparency = 1}):Play()
+                end
+            end
             if tab.Icon then
                 TweenService:Create(tab.Icon, TweenInfo.new(0.2), {ImageColor3 = Color3.fromRGB(150, 150, 150)}):Play()
             end
@@ -1389,21 +1428,23 @@ function WindowMethods:CreateTab(TabName, ImageID)
         
         TabPage.Visible = true
         CurrentTab = TabPage
-        TweenService:Create(TabBtn, TweenInfo.new(0.2), {TextColor3 = Color3.fromRGB(51, 153, 255)}):Play()
-        TweenService:Create(TabIcon, TweenInfo.new(0.2), {ImageColor3 = Color3.fromRGB(51, 153, 255)}):Play()
+        TweenService:Create(TabBtn, TweenInfo.new(0.2), {TextColor3 = Color3.fromRGB(255, 140, 0)}):Play()
+        TweenService:Create(TabTextStroke, TweenInfo.new(0.2), {Transparency = 0.2}):Play()
+        TweenService:Create(TabIcon, TweenInfo.new(0.2), {ImageColor3 = Color3.fromRGB(255, 140, 0)}):Play()
     end)
 
     if CurrentTab == nil then 
         TabPage.Visible = true 
         CurrentTab = TabPage 
-        TabBtn.TextColor3 = Color3.fromRGB(51, 153, 255)
-        TabIcon.ImageColor3 = Color3.fromRGB(51, 153, 255)
+        TabBtn.TextColor3 = Color3.fromRGB(255, 140, 0)
+        TabTextStroke.Transparency = 0.2
+        TabIcon.ImageColor3 = Color3.fromRGB(255, 140, 0)
     end
 
     local TabMethods = {}
 
       -- [[ ELEMENT: SECTION ]] --
-       function TabMethods:CreateSection(SectionName)
+      function TabMethods:CreateSection(SectionName)
             local SectionFrame = Instance.new("Frame")
             SectionFrame.Size = UDim2.new(1, -5, 0, 25)
             SectionFrame.BackgroundTransparency = 1
@@ -1419,6 +1460,12 @@ function WindowMethods:CreateTab(TabName, ImageID)
             SectionLabel.Font = Enum.Font.FredokaOne
             SectionLabel.TextXAlignment = Enum.TextXAlignment.Left
             SectionLabel.Parent = SectionFrame
+
+            local SectionStroke = Instance.new("UIStroke")
+            SectionStroke.Color = Color3.fromRGB(15, 60, 35)
+            SectionStroke.Thickness = 1.5
+            SectionStroke.Transparency = 0.2
+            SectionStroke.Parent = SectionLabel
             
             table.insert(AllElements, {Frame = SectionFrame, Name = SectionName, Tab = TabPage})
 
@@ -2195,15 +2242,15 @@ function TabMethods:CreateButton(Config)
     ButtonContainer.Size = UDim2.new(0, 48, 0, 22)
     ButtonContainer.AnchorPoint = Vector2.new(1, 0.5)
     ButtonContainer.Position = UDim2.new(1, -10, 0.5, 0)
-    ButtonContainer.BackgroundColor3 = Settings.Scheme
-    ButtonContainer.BackgroundTransparency = 0.4
+    ButtonContainer.BackgroundColor3 = Color3.fromRGB(255, 220, 0)
+    ButtonContainer.BackgroundTransparency = 0
     ButtonContainer.Parent = ButtonFrame
     Instance.new("UICorner", ButtonContainer).CornerRadius = UDim.new(0, 6)
 
     local ButtonStroke = Instance.new("UIStroke")
-    ButtonStroke.Color = Settings.Accent
+    ButtonStroke.Color = Color3.fromRGB(180, 150, 0)
     ButtonStroke.Thickness = 1.2
-    ButtonStroke.Transparency = 0.5
+    ButtonStroke.Transparency = 0.2
     ButtonStroke.Parent = ButtonContainer
 
     local ButtonText = Instance.new("TextLabel")
@@ -2212,11 +2259,17 @@ function TabMethods:CreateButton(Config)
     ButtonText.Text = Config.ButtonText
     ButtonText.TextSize = 10
     ButtonText.Font = Enum.Font.FredokaOne
-    ButtonText.TextColor3 = Settings.Text
+    ButtonText.TextColor3 = Color3.fromRGB(255, 255, 255)
     ButtonText.TextXAlignment = Enum.TextXAlignment.Center
     ButtonText.TextYAlignment = Enum.TextYAlignment.Center
     ButtonText.TextWrapped = true
     ButtonText.Parent = ButtonContainer
+
+    local TextStroke = Instance.new("UIStroke")
+    TextStroke.Color = Color3.fromRGB(80, 80, 80)
+    TextStroke.Thickness = 1.2
+    TextStroke.Transparency = 0.2
+    TextStroke.Parent = ButtonText
 
     local ActualBtn = Instance.new("TextButton")
     ActualBtn.Size = UDim2.new(1, 0, 1, 0)
@@ -2225,11 +2278,9 @@ function TabMethods:CreateButton(Config)
     ActualBtn.Parent = ButtonFrame
 
     ActualBtn.MouseButton1Click:Connect(function()
-        TweenService:Create(ButtonContainer, TweenInfo.new(0.1), {BackgroundColor3 = Settings.Accent}):Play()
-        TweenService:Create(ButtonText, TweenInfo.new(0.1), {TextColor3 = Color3.fromRGB(0, 0, 0)}):Play()
+        TweenService:Create(ButtonContainer, TweenInfo.new(0.1), {BackgroundColor3 = Color3.fromRGB(200, 170, 0)}):Play()
         task.wait(0.1)
-        TweenService:Create(ButtonContainer, TweenInfo.new(0.1), {BackgroundColor3 = Settings.Scheme}):Play()
-        TweenService:Create(ButtonText, TweenInfo.new(0.1), {TextColor3 = Settings.Text}):Play()
+        TweenService:Create(ButtonContainer, TweenInfo.new(0.1), {BackgroundColor3 = Color3.fromRGB(255, 220, 0)}):Play()
         if Config.Callback then
             Config.Callback()
         end
