@@ -1442,7 +1442,7 @@ function TabMethods:CreateToggle(Config)
     table.insert(AllElements, {Frame = TglFrame, Name = Config.Name, Tab = TabPage})
 
     local Label = Instance.new("TextLabel")
-    Label.Size = UDim2.new(1, -55, 1, 0)
+    Label.Size = UDim2.new(1, -65, 1, 0)
     Label.Position = UDim2.new(0, 15, 0, 0)
     Label.BackgroundTransparency = 1
     Label.Text = Config.Name
@@ -1458,32 +1458,47 @@ function TabMethods:CreateToggle(Config)
     local LabelPadding = Instance.new("UIPadding")
     LabelPadding.PaddingTop = UDim.new(0, 10)
     LabelPadding.PaddingBottom = UDim.new(0, 10)
-    LabelPadding.PaddingRight = UDim.new(0, 50)
+    LabelPadding.PaddingRight = UDim.new(0, 60)
     LabelPadding.Parent = Label
 
     local TglBtn = Instance.new("Frame")
-    TglBtn.Size = UDim2.new(0, 24, 0, 24)
+    TglBtn.Size = UDim2.new(0, 48, 0, 22)
     TglBtn.AnchorPoint = Vector2.new(1, 0.5)
     TglBtn.Position = UDim2.new(1, -10, 0.5, 0)
-    TglBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    TglBtn.BackgroundColor3 = Color3.fromRGB(225, 65, 85)
     TglBtn.Parent = TglFrame
     Instance.new("UICorner", TglBtn).CornerRadius = UDim.new(0, 6)
 
     local TglStroke = Instance.new("UIStroke")
-    TglStroke.Color = Color3.fromRGB(255, 255, 255)
-    TglStroke.Thickness = 1.2
-    TglStroke.Transparency = 0.4
+    TglStroke.Color = Color3.fromRGB(160, 30, 45)
+    TglStroke.Thickness = 1.5
+    TglStroke.Transparency = 0.2
     TglStroke.Parent = TglBtn
 
-    local CheckIcon = Instance.new("ImageLabel")
-    CheckIcon.Size = UDim2.new(0, 14, 0, 14)
-    CheckIcon.AnchorPoint = Vector2.new(0.5, 0.5)
-    CheckIcon.Position = UDim2.new(0.5, 0, 0.5, 0)
-    CheckIcon.BackgroundTransparency = 1
-    CheckIcon.Image = "rbxassetid://114592686614728"
-    CheckIcon.ImageColor3 = Color3.fromRGB(0, 0, 0)
-    CheckIcon.ImageTransparency = 1
-    CheckIcon.Parent = TglBtn
+    local ToggleText = Instance.new("TextLabel")
+    ToggleText.Size = UDim2.new(0.55, 0, 1, 0)
+    ToggleText.BackgroundTransparency = 1
+    ToggleText.Text = "OFF"
+    ToggleText.TextColor3 = Color3.fromRGB(255, 255, 255)
+    ToggleText.TextSize = 10
+    ToggleText.Font = Enum.Font.FredokaOne
+    ToggleText.TextXAlignment = Enum.TextXAlignment.Center
+    ToggleText.TextYAlignment = Enum.TextYAlignment.Center
+    ToggleText.Parent = TglBtn
+
+    local TextStroke = Instance.new("UIStroke")
+    TextStroke.Color = Color3.fromRGB(0, 0, 0)
+    TextStroke.Thickness = 1.5
+    TextStroke.Transparency = 0.5
+    TextStroke.Parent = ToggleText
+
+    local Knob = Instance.new("Frame")
+    Knob.Size = UDim2.new(0, 18, 0, 18)
+    Knob.AnchorPoint = Vector2.new(0, 0.5)
+    Knob.Position = UDim2.new(0, 2, 0.5, 0)
+    Knob.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    Knob.Parent = TglBtn
+    Instance.new("UICorner", Knob).CornerRadius = UDim.new(0, 5)
 
     local ToggleMethods = {
         CurrentValue = Config.CurrentValue or false
@@ -1491,13 +1506,17 @@ function TabMethods:CreateToggle(Config)
     
     local function Update(IgnoreCallback)
         if ToggleMethods.CurrentValue then
-            TweenService:Create(TglBtn, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {BackgroundColor3 = Color3.fromRGB(180, 220, 255)}):Play()
-            TweenService:Create(TglStroke, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Transparency = 0.8}):Play()
-            TweenService:Create(CheckIcon, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {ImageTransparency = 0}):Play()
+            ToggleText.Text = "ON"
+            ToggleText.Position = UDim2.new(0, 2, 0, 0)
+            TweenService:Create(TglBtn, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {BackgroundColor3 = Color3.fromRGB(50, 140, 240)}):Play()
+            TweenService:Create(TglStroke, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Color = Color3.fromRGB(20, 80, 160), Transparency = 0.2}):Play()
+            TweenService:Create(Knob, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Position = UDim2.new(1, -20, 0.5, 0)}):Play()
         else
-            TweenService:Create(TglBtn, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {BackgroundColor3 = Color3.fromRGB(40, 40, 40)}):Play()
-            TweenService:Create(TglStroke, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Transparency = 0.4}):Play()
-            TweenService:Create(CheckIcon, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {ImageTransparency = 1}):Play()
+            ToggleText.Text = "OFF"
+            ToggleText.Position = UDim2.new(0.42, 0, 0, 0)
+            TweenService:Create(TglBtn, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {BackgroundColor3 = Color3.fromRGB(225, 65, 85)}):Play()
+            TweenService:Create(TglStroke, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Color = Color3.fromRGB(160, 30, 45), Transparency = 0.2}):Play()
+            TweenService:Create(Knob, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Position = UDim2.new(0, 2, 0.5, 0)}):Play()
         end
         
         if not IgnoreCallback then
@@ -1588,19 +1607,25 @@ function TabMethods:CreateSlider(Config)
     local Suffix = Config.Suffix or ""
 
     local SliderBar = Instance.new("Frame")
-    SliderBar.Size = UDim2.new(0, 85, 0, 4)
+    SliderBar.Size = UDim2.new(0, 85, 0, 6)
     SliderBar.AnchorPoint = Vector2.new(1, 0.5)
     SliderBar.Position = UDim2.new(1, -22, 0.5, 0)
-    SliderBar.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+    SliderBar.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
     SliderBar.BorderSizePixel = 0
     SliderBar.Active = true
     SliderBar.Parent = SliderFrame
-    Instance.new("UICorner", SliderBar).CornerRadius = UDim.new(0, 2)
+    Instance.new("UICorner", SliderBar).CornerRadius = UDim.new(1, 0)
+
+    local SliderStroke = Instance.new("UIStroke")
+    SliderStroke.Color = Settings.Accent
+    SliderStroke.Thickness = 1.2
+    SliderStroke.Transparency = 0.5
+    SliderStroke.Parent = SliderBar
 
     local ValueLabel = Instance.new("TextLabel")
     ValueLabel.Size = UDim2.new(0, 0, 0, 26)
     ValueLabel.AnchorPoint = Vector2.new(1, 0.5)
-    ValueLabel.Position = UDim2.new(0, -25, 0.5, 0)
+    ValueLabel.Position = UDim2.new(0, -12, 0.5, 0)
     ValueLabel.BackgroundTransparency = 1
     ValueLabel.Text = tostring(Config.CurrentValue) .. Suffix
     ValueLabel.TextColor3 = Settings.Text 
@@ -1614,21 +1639,26 @@ function TabMethods:CreateSlider(Config)
     local Fill = Instance.new("Frame")
     local initPercent = math.clamp((Config.CurrentValue - Min) / (Max - Min), 0, 1)
     Fill.Size = UDim2.new(initPercent, 0, 1, 0)
-    Fill.BackgroundColor3 = Settings.Text
+    Fill.BackgroundColor3 = Settings.Accent
     Fill.BorderSizePixel = 0
     Fill.ZIndex = 2
     Fill.Parent = SliderBar
-    Instance.new("UICorner", Fill).CornerRadius = UDim.new(0, 2)
+    Instance.new("UICorner", Fill).CornerRadius = UDim.new(1, 0)
 
     local Knob = Instance.new("Frame")
-    Knob.Size = UDim2.new(0, 24, 0, 14)
+    Knob.Size = UDim2.new(0, 14, 0, 18)
     Knob.AnchorPoint = Vector2.new(0.5, 0.5)
     Knob.Position = UDim2.new(initPercent, 0, 0.5, 0)
     Knob.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
     Knob.BorderSizePixel = 0
     Knob.ZIndex = 3
     Knob.Parent = SliderBar
-    Instance.new("UICorner", Knob).CornerRadius = UDim.new(0, 6)
+    Instance.new("UICorner", Knob).CornerRadius = UDim.new(0, 4)
+
+    local KnobStroke = Instance.new("UIStroke")
+    KnobStroke.Color = Settings.Accent
+    KnobStroke.Thickness = 1.2
+    KnobStroke.Parent = Knob
 
     local function Round(num, step)
         local mult = 1 / step
@@ -2128,86 +2158,95 @@ end
         end
 
     -- [[ ELEMENT: BUTTON ]] --
-        function TabMethods:CreateButton(Config)
-            local ButtonFrame = Instance.new("Frame")
-            ButtonFrame.Size = UDim2.new(1, -5, 0, 0)
-            ButtonFrame.BackgroundColor3 = Settings.Element
-            ButtonFrame.BackgroundTransparency = 0.65
-            ButtonFrame.AutomaticSize = Enum.AutomaticSize.Y
-            ButtonFrame.Parent = TabPage
-            Instance.new("UICorner", ButtonFrame).CornerRadius = UDim.new(0, 8)
-            
-            table.insert(AllElements, {Frame = ButtonFrame, Name = Config.Name, Tab = TabPage})
+function TabMethods:CreateButton(Config)
+    Config.Name = Config.Name or "Button"
+    Config.ButtonText = Config.ButtonText or "Click"
 
-            local Label = Instance.new("TextLabel")
-            Label.Size = UDim2.new(1, -115, 0, 0) 
-            Label.Position = UDim2.new(0, 15, 0, 0)
-            Label.BackgroundTransparency = 1
-            Label.Text = Config.Name
-            Label.TextColor3 = Settings.Text
-            Label.TextXAlignment = Enum.TextXAlignment.Left
-            Label.Font = Enum.Font.FredokaOne
-            Label.TextSize = 14 
-            Label.TextWrapped = true
-            Label.AutomaticSize = Enum.AutomaticSize.Y
-            Label.Parent = ButtonFrame
-            
-            local LabelPadding = Instance.new("UIPadding")
-            LabelPadding.PaddingTop = UDim.new(0, 10)
-            LabelPadding.PaddingBottom = UDim.new(0, 10) 
-            LabelPadding.Parent = Label
+    local ButtonFrame = Instance.new("Frame")
+    ButtonFrame.Size = UDim2.new(1, -5, 0, 0)
+    ButtonFrame.BackgroundColor3 = Settings.Element
+    ButtonFrame.BackgroundTransparency = 0.65
+    ButtonFrame.AutomaticSize = Enum.AutomaticSize.Y
+    ButtonFrame.Parent = TabPage
+    Instance.new("UICorner", ButtonFrame).CornerRadius = UDim.new(0, 8)
+    
+    table.insert(AllElements, {Frame = ButtonFrame, Name = Config.Name, Tab = TabPage})
 
-            local ButtonContainer = Instance.new("Frame")
-            ButtonContainer.Name = "Button"
-            ButtonContainer.Size = UDim2.new(0, 90, 0, 0)
-            ButtonContainer.AnchorPoint = Vector2.new(1, 0.5)
-            ButtonContainer.Position = UDim2.new(1, -20, 0.5, 0)
-            ButtonContainer.BackgroundTransparency = 1
-            ButtonContainer.AutomaticSize = Enum.AutomaticSize.Y
-            ButtonContainer.Parent = ButtonFrame
+    local Label = Instance.new("TextLabel")
+    Label.Size = UDim2.new(1, -65, 0, 0) 
+    Label.Position = UDim2.new(0, 15, 0, 0)
+    Label.BackgroundTransparency = 1
+    Label.Text = Config.Name
+    Label.TextColor3 = Settings.Text
+    Label.TextXAlignment = Enum.TextXAlignment.Left
+    Label.Font = Enum.Font.FredokaOne
+    Label.TextSize = 14 
+    Label.TextWrapped = true
+    Label.AutomaticSize = Enum.AutomaticSize.Y
+    Label.Parent = ButtonFrame
+    
+    local LabelPadding = Instance.new("UIPadding")
+    LabelPadding.PaddingTop = UDim.new(0, 10)
+    LabelPadding.PaddingBottom = UDim.new(0, 10) 
+    LabelPadding.Parent = Label
 
-            local ButtonText = Instance.new("TextLabel")
-            ButtonText.Size = UDim2.new(1, 0, 1, 0)
-            ButtonText.BackgroundTransparency = 1
-            ButtonText.Text = "Button"
-            ButtonText.TextSize = 13
-            ButtonText.Font = Enum.Font.Ubuntu
-            ButtonText.TextColor3 = Settings.Text
-            ButtonText.TextXAlignment = Enum.TextXAlignment.Right
-            ButtonText.TextWrapped = true
-            ButtonText.AutomaticSize = Enum.AutomaticSize.Y
-            ButtonText.Parent = ButtonContainer
-            
-            local ButtonPadding = Instance.new("UIPadding")
-            ButtonPadding.PaddingTop = UDim.new(0, 10) 
-            ButtonPadding.PaddingBottom = UDim.new(0, 10)
-            ButtonPadding.Parent = ButtonText
+    local ButtonContainer = Instance.new("Frame")
+    ButtonContainer.Name = "Button"
+    ButtonContainer.Size = UDim2.new(0, 48, 0, 22)
+    ButtonContainer.AnchorPoint = Vector2.new(1, 0.5)
+    ButtonContainer.Position = UDim2.new(1, -10, 0.5, 0)
+    ButtonContainer.BackgroundColor3 = Settings.Scheme
+    ButtonContainer.BackgroundTransparency = 0.4
+    ButtonContainer.Parent = ButtonFrame
+    Instance.new("UICorner", ButtonContainer).CornerRadius = UDim.new(0, 6)
 
-            local ActualBtn = Instance.new("TextButton")
-            ActualBtn.Size = UDim2.new(1, 0, 1, 0)
-            ActualBtn.BackgroundTransparency = 1
-            ActualBtn.Text = ""
-            ActualBtn.Parent = ButtonFrame
+    local ButtonStroke = Instance.new("UIStroke")
+    ButtonStroke.Color = Settings.Accent
+    ButtonStroke.Thickness = 1.2
+    ButtonStroke.Transparency = 0.5
+    ButtonStroke.Parent = ButtonContainer
 
-            ActualBtn.MouseButton1Click:Connect(function()
-                TweenService:Create(ButtonText, TweenInfo.new(0.1), {TextColor3 = Settings.Accent}):Play()
-                task.wait(0.1)
-                TweenService:Create(ButtonText, TweenInfo.new(0.1), {TextColor3 = Settings.Text}):Play()
-                Config.Callback()
-            end)
+    local ButtonText = Instance.new("TextLabel")
+    ButtonText.Size = UDim2.new(1, 0, 1, 0)
+    ButtonText.BackgroundTransparency = 1
+    ButtonText.Text = Config.ButtonText
+    ButtonText.TextSize = 10
+    ButtonText.Font = Enum.Font.FredokaOne
+    ButtonText.TextColor3 = Settings.Text
+    ButtonText.TextXAlignment = Enum.TextXAlignment.Center
+    ButtonText.TextYAlignment = Enum.TextYAlignment.Center
+    ButtonText.TextWrapped = true
+    ButtonText.Parent = ButtonContainer
 
-            local ButtonMethods = {}
-            
-            function ButtonMethods:Set(NewText)
-                Label.Text = NewText
-            end
+    local ActualBtn = Instance.new("TextButton")
+    ActualBtn.Size = UDim2.new(1, 0, 1, 0)
+    ActualBtn.BackgroundTransparency = 1
+    ActualBtn.Text = ""
+    ActualBtn.Parent = ButtonFrame
 
-            function ButtonMethods:SetButtonText(NewButtonText)
-                ButtonText.Text = NewButtonText
-            end
-
-            return ButtonMethods
+    ActualBtn.MouseButton1Click:Connect(function()
+        TweenService:Create(ButtonContainer, TweenInfo.new(0.1), {BackgroundColor3 = Settings.Accent}):Play()
+        TweenService:Create(ButtonText, TweenInfo.new(0.1), {TextColor3 = Color3.fromRGB(0, 0, 0)}):Play()
+        task.wait(0.1)
+        TweenService:Create(ButtonContainer, TweenInfo.new(0.1), {BackgroundColor3 = Settings.Scheme}):Play()
+        TweenService:Create(ButtonText, TweenInfo.new(0.1), {TextColor3 = Settings.Text}):Play()
+        if Config.Callback then
+            Config.Callback()
         end
+    end)
+
+    local ButtonMethods = {}
+    
+    function ButtonMethods:Set(NewText)
+        Label.Text = NewText
+    end
+
+    function ButtonMethods:SetButtonText(NewButtonText)
+        ButtonText.Text = NewButtonText
+    end
+
+    return ButtonMethods
+end
 
       -- [[ ELEMENT: PARAGRAPH ]] --
        function TabMethods:CreateParagraph(Config)
