@@ -831,7 +831,7 @@ Container.ZIndex = 5
 Container.Parent = Main
 
 -- [[ SHOW/HIDE BUTTON ]] --
-    local TabToggleButton = Instance.new("TextButton")
+   local TabToggleButton = Instance.new("TextButton")
     TabToggleButton.Name = "TabToggleButton"
     TabToggleButton.Size = UDim2.new(0, 24, 0, 24)
     TabToggleButton.Position = UDim2.new(1, -99, 0.5, -12)
@@ -876,6 +876,7 @@ Container.Parent = Main
         IsTabsHidden = not IsTabsHidden
         
         local Info = TweenInfo.new(0.4, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
+        local IconInfo = TweenInfo.new(0.25, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
         
         local TargetSidebarPos = IsTabsHidden and UDim2.new(0, -SidebarWidth - 20, 0, 5) or UDim2.new(0, 5, 0, 5)
         
@@ -889,10 +890,17 @@ Container.Parent = Main
         TweenService:Create(RightBackground, Info, {Size = TargetRBSize, Position = TargetRBPos}):Play()
         TweenService:Create(Container, Info, {Size = TargetContentSize, Position = TargetContentPos}):Play()
         
-        local TargetColor = IsTabsHidden and Settings.Accent or Color3.fromRGB(60, 60, 60)
-        TweenService:Create(Line1, TweenInfo.new(0.2), {BackgroundColor3 = TargetColor}):Play()
-        TweenService:Create(Line2, TweenInfo.new(0.2), {BackgroundColor3 = TargetColor}):Play()
-        TweenService:Create(Line3, TweenInfo.new(0.2), {BackgroundColor3 = TargetColor}):Play()
+        local TargetColor = IsTabsHidden and Color3.fromRGB(50, 140, 240) or Color3.fromRGB(60, 60, 60)
+        
+        if IsTabsHidden then
+            TweenService:Create(Line1, IconInfo, {Size = UDim2.new(0.7, 0, 0, 3), Position = UDim2.new(0.3, 0, 0, 3), BackgroundColor3 = TargetColor}):Play()
+            TweenService:Create(Line2, IconInfo, {Size = UDim2.new(1, 0, 0, 3), Position = UDim2.new(0, 0, 0, 10), BackgroundColor3 = TargetColor}):Play()
+            TweenService:Create(Line3, IconInfo, {Size = UDim2.new(0.7, 0, 0, 3), Position = UDim2.new(0.3, 0, 0, 17), BackgroundColor3 = TargetColor}):Play()
+        else
+            TweenService:Create(Line1, IconInfo, {Size = UDim2.new(1, 0, 0, 3), Position = UDim2.new(0, 0, 0, 3), BackgroundColor3 = TargetColor}):Play()
+            TweenService:Create(Line2, IconInfo, {Size = UDim2.new(1, 0, 0, 3), Position = UDim2.new(0, 0, 0, 10), BackgroundColor3 = TargetColor}):Play()
+            TweenService:Create(Line3, IconInfo, {Size = UDim2.new(1, 0, 0, 3), Position = UDim2.new(0, 0, 0, 17), BackgroundColor3 = TargetColor}):Play()
+        end
     end)
 
    -- [[ TOP BAR NAME OR TITLE ]] --
@@ -1032,7 +1040,8 @@ local KeybindFrame = Instance.new("Frame")
 KeybindFrame.Name = "KeybindFrame"
 KeybindFrame.Size = UDim2.new(0, 240, 0, 150)
 KeybindFrame.Position = UDim2.new(0.5, -120, 0.5, -75)
-KeybindFrame.BackgroundColor3 = Settings.Background
+KeybindFrame.BackgroundColor3 = Settings.Background or Color3.fromRGB(20, 20, 20)
+KeybindFrame.BackgroundTransparency = 0.2
 KeybindFrame.Visible = false
 KeybindFrame.ZIndex = 50
 KeybindFrame.Parent = Main
@@ -1044,22 +1053,30 @@ end
 
 Instance.new("UICorner", KeybindFrame).CornerRadius = UDim.new(0, 12)
 local KeybindStroke = Instance.new("UIStroke", KeybindFrame)
-KeybindStroke.Color = Settings.Accent
-KeybindStroke.Thickness = 2
+KeybindStroke.Color = Color3.fromRGB(80, 80, 80)
+KeybindStroke.Thickness = 1.5
+KeybindStroke.Transparency = 0.2
 
 local KeybindHeader = Instance.new("TextLabel", KeybindFrame)
 KeybindHeader.Text = "Zyqril's Keybinds"
 KeybindHeader.Size = UDim2.new(1, 0, 0, 40)
 KeybindHeader.BackgroundTransparency = 1
-KeybindHeader.TextColor3 = Settings.Text
-KeybindHeader.Font = Enum.Font.GothamBold
-KeybindHeader.TextSize = 14
+KeybindHeader.TextColor3 = Color3.fromRGB(255, 255, 255)
+KeybindHeader.Font = Enum.Font.FredokaOne
+KeybindHeader.TextSize = 15
 KeybindHeader.ZIndex = 51
+
+local HeaderStroke = Instance.new("UIStroke")
+HeaderStroke.Color = Color3.fromRGB(80, 80, 80)
+HeaderStroke.Thickness = 1.2
+HeaderStroke.Transparency = 0.2
+HeaderStroke.Parent = KeybindHeader
 
 local BindRow = Instance.new("Frame", KeybindFrame)
 BindRow.Size = UDim2.new(1, -20, 0, 40)
 BindRow.Position = UDim2.new(0, 10, 0, 45)
-BindRow.BackgroundColor3 = Settings.Element
+BindRow.BackgroundColor3 = Settings.Element or Color3.fromRGB(30, 30, 30)
+BindRow.BackgroundTransparency = 0.65
 Instance.new("UICorner", BindRow).CornerRadius = UDim.new(0, 8)
 
 local BindLabel = Instance.new("TextLabel", BindRow)
@@ -1067,8 +1084,8 @@ BindLabel.Text = "Toggle UI Key"
 BindLabel.Size = UDim2.new(1, -100, 1, 0)
 BindLabel.Position = UDim2.new(0, 15, 0, 0)
 BindLabel.BackgroundTransparency = 1
-BindLabel.TextColor3 = Settings.Text
-BindLabel.Font = Enum.Font.GothamSemibold
+BindLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+BindLabel.Font = Enum.Font.FredokaOne
 BindLabel.TextSize = 14
 BindLabel.TextXAlignment = Enum.TextXAlignment.Left
 
@@ -1076,16 +1093,24 @@ local BindInput = Instance.new("TextBox", BindRow)
 BindInput.Text = tostring(ToggleKey.Name)
 BindInput.Size = UDim2.new(0, 80, 0, 24)
 BindInput.Position = UDim2.new(1, -90, 0.5, -12)
-BindInput.BackgroundColor3 = Settings.Scheme
-BindInput.TextColor3 = Settings.Text
-BindInput.Font = Enum.Font.GothamBold
-BindInput.TextSize = 12
+BindInput.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+BindInput.TextColor3 = Color3.fromRGB(255, 255, 255)
+BindInput.PlaceholderColor3 = Color3.fromRGB(200, 200, 200)
+BindInput.Font = Enum.Font.Ubuntu
+BindInput.TextSize = 11
 Instance.new("UICorner", BindInput).CornerRadius = UDim.new(0, 6)
+
+local InputStroke = Instance.new("UIStroke")
+InputStroke.Color = Color3.fromRGB(80, 80, 80)
+InputStroke.Thickness = 1.2
+InputStroke.Transparency = 0.2
+InputStroke.Parent = BindInput
 
 local AnalyticsRow = Instance.new("Frame", KeybindFrame)
 AnalyticsRow.Size = UDim2.new(1, -20, 0, 40)
 AnalyticsRow.Position = UDim2.new(0, 10, 0, 95)
-AnalyticsRow.BackgroundColor3 = Settings.Element
+AnalyticsRow.BackgroundColor3 = Settings.Element or Color3.fromRGB(30, 30, 30)
+AnalyticsRow.BackgroundTransparency = 0.65
 Instance.new("UICorner", AnalyticsRow).CornerRadius = UDim.new(0, 8)
 
 local AnalyticsLabel = Instance.new("TextLabel", AnalyticsRow)
@@ -1093,31 +1118,56 @@ AnalyticsLabel.Text = "Anonymised Analytics"
 AnalyticsLabel.Size = UDim2.new(1, -80, 1, 0)
 AnalyticsLabel.Position = UDim2.new(0, 15, 0, 0)
 AnalyticsLabel.BackgroundTransparency = 1
-AnalyticsLabel.TextColor3 = Settings.Text
-AnalyticsLabel.Font = Enum.Font.GothamSemibold
+AnalyticsLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+AnalyticsLabel.Font = Enum.Font.FredokaOne
 AnalyticsLabel.TextSize = 14
 AnalyticsLabel.TextXAlignment = Enum.TextXAlignment.Left
 
-local AnalyticsBtn = Instance.new("TextButton", AnalyticsRow)
-AnalyticsBtn.Size = UDim2.new(0, 45, 0, 22)
-AnalyticsBtn.Position = UDim2.new(1, -55, 0.5, -11)
-AnalyticsBtn.BackgroundColor3 = Settings.Accent 
-AnalyticsBtn.Text = ""
-Instance.new("UICorner", AnalyticsBtn).CornerRadius = UDim.new(1, 0)
+local AnalyticsBtn = Instance.new("Frame", AnalyticsRow)
+AnalyticsBtn.Size = UDim2.new(0, 48, 0, 22)
+AnalyticsBtn.AnchorPoint = Vector2.new(1, 0.5)
+AnalyticsBtn.Position = UDim2.new(1, -10, 0.5, 0)
+AnalyticsBtn.BackgroundColor3 = Color3.fromRGB(50, 140, 240)
+AnalyticsBtn.Parent = AnalyticsRow
+Instance.new("UICorner", AnalyticsBtn).CornerRadius = UDim.new(0, 6)
 
-local AnalyticsCircle = Instance.new("Frame", AnalyticsBtn)
+local AnalyticsStroke = Instance.new("UIStroke")
+AnalyticsStroke.Color = Color3.fromRGB(20, 80, 160)
+AnalyticsStroke.Thickness = 1.5
+AnalyticsStroke.Transparency = 0.2
+AnalyticsStroke.Parent = AnalyticsBtn
+
+local AnalyticsText = Instance.new("TextLabel")
+AnalyticsText.Size = UDim2.new(0.55, 0, 1, 0)
+AnalyticsText.BackgroundTransparency = 1
+AnalyticsText.Text = "ON"
+AnalyticsText.TextColor3 = Color3.fromRGB(255, 255, 255)
+AnalyticsText.TextSize = 10
+AnalyticsText.Font = Enum.Font.FredokaOne
+AnalyticsText.TextXAlignment = Enum.TextXAlignment.Center
+AnalyticsText.TextYAlignment = Enum.TextYAlignment.Center
+AnalyticsText.Parent = AnalyticsBtn
+
+local AnalyticsTextStroke = Instance.new("UIStroke")
+AnalyticsTextStroke.Color = Color3.fromRGB(0, 0, 0)
+AnalyticsTextStroke.Thickness = 1.5
+AnalyticsTextStroke.Transparency = 0.5
+AnalyticsTextStroke.Parent = AnalyticsText
+
+local AnalyticsCircle = Instance.new("Frame")
 AnalyticsCircle.Size = UDim2.new(0, 18, 0, 18)
-AnalyticsCircle.Position = UDim2.new(1, -20, 0.5, -9)
-AnalyticsCircle.BackgroundColor3 = Settings.Text 
-Instance.new("UICorner", AnalyticsCircle).CornerRadius = UDim.new(1, 0)
+AnalyticsCircle.AnchorPoint = Vector2.new(0, 0.5)
+AnalyticsCircle.Position = UDim2.new(1, -20, 0.5, 0)
+AnalyticsCircle.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+AnalyticsCircle.Parent = AnalyticsBtn
+Instance.new("UICorner", AnalyticsCircle).CornerRadius = UDim.new(0, 5)
 
 local analyticsOn = true
 
 KeybindBtn.MouseButton1Click:Connect(function()
     KeybindFrame.Visible = not KeybindFrame.Visible
     
-    -- Changed the target unpressed color from Color3.new(1,1,1) to Color3.fromRGB(60, 60, 60)
-    local TargetColor = KeybindFrame.Visible and Settings.Accent or Color3.fromRGB(60, 60, 60)
+    local TargetColor = KeybindFrame.Visible and Color3.fromRGB(50, 140, 240) or Color3.fromRGB(60, 60, 60)
     TweenService:Create(Dot1, TweenInfo.new(0.2), {BackgroundColor3 = TargetColor}):Play()
     TweenService:Create(Dot2, TweenInfo.new(0.2), {BackgroundColor3 = TargetColor}):Play()
     TweenService:Create(Dot3, TweenInfo.new(0.2), {BackgroundColor3 = TargetColor}):Play()
@@ -1134,14 +1184,22 @@ BindInput.FocusLost:Connect(function()
     end
 end)
 
-AnalyticsBtn.MouseButton1Click:Connect(function()
-    analyticsOn = not analyticsOn
-    if analyticsOn then
-        TweenService:Create(AnalyticsBtn, TweenInfo.new(0.2), {BackgroundColor3 = Settings.Accent}):Play()
-        TweenService:Create(AnalyticsCircle, TweenInfo.new(0.2), {Position = UDim2.new(1, -20, 0.5, -9)}):Play()
-    else
-        TweenService:Create(AnalyticsBtn, TweenInfo.new(0.2), {BackgroundColor3 = Settings.Scheme}):Play()
-        TweenService:Create(AnalyticsCircle, TweenInfo.new(0.2), {Position = UDim2.new(0, 2, 0.5, -9)}):Play()
+AnalyticsBtn.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        analyticsOn = not analyticsOn
+        if analyticsOn then
+            AnalyticsText.Text = "ON"
+            AnalyticsText.Position = UDim2.new(0, 2, 0, 0)
+            TweenService:Create(AnalyticsBtn, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {BackgroundColor3 = Color3.fromRGB(50, 140, 240)}):Play()
+            TweenService:Create(AnalyticsStroke, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Color = Color3.fromRGB(20, 80, 160), Transparency = 0.2}):Play()
+            TweenService:Create(AnalyticsCircle, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Position = UDim2.new(1, -20, 0.5, 0)}):Play()
+        else
+            AnalyticsText.Text = "OFF"
+            AnalyticsText.Position = UDim2.new(0.42, 0, 0, 0)
+            TweenService:Create(AnalyticsBtn, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {BackgroundColor3 = Color3.fromRGB(225, 65, 85)}):Play()
+            TweenService:Create(AnalyticsStroke, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Color = Color3.fromRGB(160, 30, 45), Transparency = 0.2}):Play()
+            TweenService:Create(AnalyticsCircle, TweenInfo.new(0.2, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Position = UDim2.new(0, 2, 0.5, 0)}):Play()
+        end
     end
 end)
 
@@ -1285,9 +1343,10 @@ end)
 -- [[ SEARCH BAR (SLIDING VERSION) ]] --
 local SearchFrame = Instance.new("Frame")
 SearchFrame.Name = "SearchFrame"
-SearchFrame.Size = UDim2.new(1, -16, 0, 0)
-SearchFrame.Position = UDim2.new(0, 4, 0, 0)
-SearchFrame.BackgroundColor3 = Settings.Element
+SearchFrame.Size = UDim2.new(1, -10, 0, 0)
+SearchFrame.Position = UDim2.new(0, 6, 0, 0)
+SearchFrame.BackgroundColor3 = Settings.Element or Color3.fromRGB(30, 30, 30)
+SearchFrame.BackgroundTransparency = 0.65
 SearchFrame.BorderSizePixel = 0
 SearchFrame.ClipsDescendants = true
 SearchFrame.Visible = false
@@ -1296,20 +1355,21 @@ SearchFrame.Parent = Sidebar
 Instance.new("UICorner", SearchFrame).CornerRadius = UDim.new(0, 8)
 
 local SearchBoxStroke = Instance.new("UIStroke")
-SearchBoxStroke.Color = Settings.Accent
+SearchBoxStroke.Color = Color3.fromRGB(80, 80, 80)
+SearchBoxStroke.Thickness = 1.2
 SearchBoxStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 SearchBoxStroke.Transparency = 1
 SearchBoxStroke.Parent = SearchFrame
 
 local SearchInput = Instance.new("TextBox")
-SearchInput.Size = UDim2.new(1, -16, 0, 28)
-SearchInput.Position = UDim2.new(0, 8, 0, 0)
+SearchInput.Size = UDim2.new(1, -20, 1, 0)
+SearchInput.Position = UDim2.new(0, 10, 0, 0)
 SearchInput.BackgroundTransparency = 1
 SearchInput.Text = ""
-SearchInput.PlaceholderText = "Search..."
-SearchInput.PlaceholderColor3 = Settings.Text
-SearchInput.TextColor3 = Settings.Text
-SearchInput.TextSize = 14
+SearchInput.PlaceholderText = "Search Here!"
+SearchInput.PlaceholderColor3 = Color3.fromRGB(180, 180, 180)
+SearchInput.TextColor3 = Color3.fromRGB(255, 255, 255)
+SearchInput.TextSize = 12
 SearchInput.Font = Enum.Font.Ubuntu
 SearchInput.TextXAlignment = Enum.TextXAlignment.Left
 SearchInput.Parent = SearchFrame
@@ -1324,12 +1384,12 @@ SearchToggleBtn.MouseButton1Click:Connect(function()
     searchOpen = not searchOpen
     if searchOpen then
         SearchFrame.Visible = true
-        TweenService:Create(SearchFrame, TweenInfo.new(0.25, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Size = UDim2.new(1, -16, 0, 30)}):Play()
-        TweenService:Create(SearchBoxStroke, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Transparency = 0.6}):Play()
+        TweenService:Create(SearchFrame, TweenInfo.new(0.25, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Size = UDim2.new(1, -10, 0, 30)}):Play()
+        TweenService:Create(SearchBoxStroke, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Transparency = 0.2}):Play()
     else
         TweenService:Create(SearchBoxStroke, TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {Transparency = 1}):Play()
         
-        local closeTween = TweenService:Create(SearchFrame, TweenInfo.new(0.25, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Size = UDim2.new(1, -16, 0, 0)})
+        local closeTween = TweenService:Create(SearchFrame, TweenInfo.new(0.25, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Size = UDim2.new(1, -10, 0, 0)})
         closeTween:Play()
         closeTween.Completed:Connect(function()
             if not searchOpen then
@@ -1338,9 +1398,13 @@ SearchToggleBtn.MouseButton1Click:Connect(function()
         end)
     end
     
-    local TargetColor = searchOpen and Settings.Accent or Color3.fromRGB(60, 60, 60)
-    TweenService:Create(stroke, TweenInfo.new(0.2), {Color = TargetColor}):Play()
-    TweenService:Create(line, TweenInfo.new(0.2), {BackgroundColor3 = TargetColor}):Play()
+    local TargetColor = searchOpen and Color3.fromRGB(50, 140, 240) or Color3.fromRGB(60, 60, 60)
+    if stroke then
+        TweenService:Create(stroke, TweenInfo.new(0.2), {Color = TargetColor}):Play()
+    end
+    if line then
+        TweenService:Create(line, TweenInfo.new(0.2), {BackgroundColor3 = TargetColor}):Play()
+    end
 end)
 
 local WindowMethods = {}
@@ -1664,9 +1728,9 @@ function TabMethods:CreateSlider(Config)
     Instance.new("UICorner", SliderBar).CornerRadius = UDim.new(1, 0)
 
     local SliderStroke = Instance.new("UIStroke")
-    SliderStroke.Color = Settings.Accent
+    SliderStroke.Color = Color3.fromRGB(120, 50, 200)
     SliderStroke.Thickness = 1.2
-    SliderStroke.Transparency = 0.5
+    SliderStroke.Transparency = 0.2
     SliderStroke.Parent = SliderBar
 
     local ValueLabel = Instance.new("TextLabel")
@@ -1686,7 +1750,7 @@ function TabMethods:CreateSlider(Config)
     local Fill = Instance.new("Frame")
     local initPercent = math.clamp((Config.CurrentValue - Min) / (Max - Min), 0, 1)
     Fill.Size = UDim2.new(initPercent, 0, 1, 0)
-    Fill.BackgroundColor3 = Settings.Accent
+    Fill.BackgroundColor3 = Color3.fromRGB(160, 70, 240)
     Fill.BorderSizePixel = 0
     Fill.ZIndex = 2
     Fill.Parent = SliderBar
@@ -1703,7 +1767,7 @@ function TabMethods:CreateSlider(Config)
     Instance.new("UICorner", Knob).CornerRadius = UDim.new(0, 4)
 
     local KnobStroke = Instance.new("UIStroke")
-    KnobStroke.Color = Settings.Accent
+    KnobStroke.Color = Color3.fromRGB(120, 50, 200)
     KnobStroke.Thickness = 1.2
     KnobStroke.Parent = Knob
 
@@ -2032,7 +2096,6 @@ end
             ColorDisplay.BackgroundColor3 = Config.Color
             ColorDisplay.Parent = Header
             Instance.new("UICorner", ColorDisplay).CornerRadius = UDim.new(0, 4)
-            -- Removed the DisplayStroke completely
 
             local Content = Instance.new("Frame")
             Content.Size = UDim2.new(1, 0, 0, 180) 
@@ -2422,7 +2485,7 @@ function TabMethods:CreateLabel(LabelText, IconID)
 end
 
       -- [[ ELEMENT: INPUT BOX ]] --
-        function TabMethods:CreateInput(Config)
+       function TabMethods:CreateInput(Config)
             local InputFrame = Instance.new("Frame")
             InputFrame.Size = UDim2.new(1, -5, 0, 0) 
             InputFrame.BackgroundColor3 = Settings.Element
@@ -2459,6 +2522,12 @@ end
             InputHolder.Parent = InputFrame
 
             Instance.new("UICorner", InputHolder).CornerRadius = UDim.new(0, 12)
+
+            local InputHolderStroke = Instance.new("UIStroke")
+            InputHolderStroke.Color = Color3.fromRGB(80, 80, 80)
+            InputHolderStroke.Thickness = 1.2
+            InputHolderStroke.Transparency = 0.2
+            InputHolderStroke.Parent = InputHolder
 
             local TextBox = Instance.new("TextBox")
             TextBox.Size = UDim2.new(1, -16, 1, 0)
