@@ -733,7 +733,6 @@ TopBar.Parent = GUI
 
 Instance.new("UICorner", TopBar).CornerRadius = UDim.new(0, 10)
 
-local UserInputService = game:GetService("UserInputService")
 local dragging, dragInput, dragStart, startPos
 
 TopBar.InputBegan:Connect(function(input)
@@ -1058,16 +1057,16 @@ KeybindStroke.Thickness = 1.5
 KeybindStroke.Transparency = 0.2
 
 local KeybindHeader = Instance.new("TextLabel", KeybindFrame)
-KeybindHeader.Text = "Zyqril's Keybinds"
+KeybindHeader.Text = "Configuration’s"
 KeybindHeader.Size = UDim2.new(1, 0, 0, 40)
 KeybindHeader.BackgroundTransparency = 1
-KeybindHeader.TextColor3 = Color3.fromRGB(255, 255, 255)
+KeybindHeader.TextColor3 = Color3.fromRGB(46, 139, 87)
 KeybindHeader.Font = Enum.Font.FredokaOne
 KeybindHeader.TextSize = 15
 KeybindHeader.ZIndex = 51
 
 local HeaderStroke = Instance.new("UIStroke")
-HeaderStroke.Color = Color3.fromRGB(80, 80, 80)
+HeaderStroke.Color = Color3.fromRGB(15, 60, 35)
 HeaderStroke.Thickness = 1.2
 HeaderStroke.Transparency = 0.2
 HeaderStroke.Parent = KeybindHeader
@@ -1206,12 +1205,12 @@ end)
 -- [[ CLOSE BUTTON ]] --
 local StandaloneCloseFrame = Instance.new("Frame")
 StandaloneCloseFrame.Name = "StandaloneCloseButton"
-StandaloneCloseFrame.Size = UDim2.new(0, 33, 0, 35)
-StandaloneCloseFrame.BackgroundColor3 = Color3.fromRGB(130, 0, 0)
+StandaloneCloseFrame.Size = UDim2.new(0, 40, 0, 29)
+StandaloneCloseFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
 StandaloneCloseFrame.ZIndex = 100
 StandaloneCloseFrame.Parent = GUI
 
-Instance.new("UICorner", StandaloneCloseFrame).CornerRadius = UDim.new(0, 10)
+Instance.new("UICorner", StandaloneCloseFrame).CornerRadius = UDim.new(0, 6)
 
 local CloseScale = Instance.new("UIScale")
 CloseScale.Scale = 1
@@ -1219,15 +1218,16 @@ CloseScale.Parent = StandaloneCloseFrame
 
 local UIGradient = Instance.new("UIGradient")
 UIGradient.Color = ColorSequence.new{
-    ColorSequenceKeypoint.new(0, Color3.fromRGB(160, 20, 20)),
-    ColorSequenceKeypoint.new(1, Color3.fromRGB(90, 0, 0))
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(32, 32, 32)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(12, 12, 12))
 }
 UIGradient.Rotation = 45
 UIGradient.Parent = StandaloneCloseFrame
 
 local UIStroke = Instance.new("UIStroke")
-UIStroke.Color = Color3.fromRGB(0, 0, 0)
-UIStroke.Thickness = 1
+UIStroke.Color = Color3.fromRGB(80, 80, 80)
+UIStroke.Thickness = 1.2
+UIStroke.Transparency = 0.2
 UIStroke.Parent = StandaloneCloseFrame
 
 local StandaloneCloseBtn = Instance.new("TextButton")
@@ -1244,68 +1244,78 @@ CloseIconFrame.BackgroundTransparency = 1
 CloseIconFrame.Parent = StandaloneCloseBtn
 
 local CrossLine1 = Instance.new("Frame")
-CrossLine1.Size = UDim2.new(1, -12, 0, 3)
-CrossLine1.Position = UDim2.new(0, 6, 0.5, -1.5)
-CrossLine1.BackgroundColor3 = Color3.new(1, 1, 1)
+CrossLine1.Size = UDim2.new(0, 16, 0, 3)
+CrossLine1.AnchorPoint = Vector2.new(0.5, 0.5)
+CrossLine1.Position = UDim2.new(0.5, 0, 0.5, 0)
+CrossLine1.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 CrossLine1.BorderSizePixel = 0
 CrossLine1.Rotation = 45
 CrossLine1.Parent = CloseIconFrame
 Instance.new("UICorner", CrossLine1).CornerRadius = UDim.new(1, 0)
 
 local CrossLine2 = Instance.new("Frame")
-CrossLine2.Size = UDim2.new(1, -12, 0, 3)
-CrossLine2.Position = UDim2.new(0, 6, 0.5, -1.5)
-CrossLine2.BackgroundColor3 = Color3.new(1, 1, 1)
+CrossLine2.Size = UDim2.new(0, 16, 0, 3)
+CrossLine2.AnchorPoint = Vector2.new(0.5, 0.5)
+CrossLine2.Position = UDim2.new(0.5, 0, 0.5, 0)
+CrossLine2.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 CrossLine2.BorderSizePixel = 0
 CrossLine2.Rotation = -45
 CrossLine2.Parent = CloseIconFrame
 Instance.new("UICorner", CrossLine2).CornerRadius = UDim.new(1, 0)
 
-local ClickSound = Instance.new("Sound")
-ClickSound.SoundId = "rbxassetid://124476359159008"
-ClickSound.Volume = 1
-ClickSound.Parent = StandaloneCloseBtn
+local function PlayCloseSound()
+    local Sound = Instance.new("Sound")
+    Sound.SoundId = "rbxassetid://100809160609628"
+    Sound.Volume = 0.5
+    Sound.Parent = StandaloneCloseFrame
+    Sound:Play()
+    Sound.Ended:Connect(function()
+        Sound:Destroy()
+    end)
+end
 
-local UserInputService = game:GetService("UserInputService")
-local isDragging, dragInput, dragStart, startPos
+local isDragging = false
+local dragStart, startPos, downPos
 
 StandaloneCloseFrame.InputBegan:Connect(function(input)
     if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
         isDragging = true
+        downPos = input.Position
         dragStart = input.Position
         startPos = Main.Position
-        
-        TweenService:Create(CloseScale, TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Scale = 1.15}):Play()
-        
-        input.Changed:Connect(function()
-            if input.UserInputState == Enum.UserInputState.End then
-                isDragging = false
-                TweenService:Create(CloseScale, TweenInfo.new(0.15, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Scale = 1}):Play()
-            end
-        end)
+
+        TweenService:Create(CloseScale, TweenInfo.new(0.12, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Scale = 1.12}):Play()
+        TweenService:Create(CrossLine1, TweenInfo.new(0.15, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Rotation = 135}):Play()
+        TweenService:Create(CrossLine2, TweenInfo.new(0.15, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Rotation = 45}):Play()
     end
 end)
 
-StandaloneCloseFrame.InputChanged:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
-        dragInput = input
+StandaloneCloseFrame.InputEnded:Connect(function(input)
+    if (input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch) and isDragging then
+        isDragging = false
+        TweenService:Create(CloseScale, TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {Scale = 1}):Play()
+        TweenService:Create(CrossLine1, TweenInfo.new(0.18, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Rotation = 45}):Play()
+        TweenService:Create(CrossLine2, TweenInfo.new(0.18, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {Rotation = -45}):Play()
     end
 end)
 
 UserInputService.InputChanged:Connect(function(input)
-    if input == dragInput and isDragging then
+    if isDragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
         local delta = input.Position - dragStart
         Main.Position = UDim2.new(
-            startPos.X.Scale, 
-            startPos.X.Offset + delta.X, 
-            startPos.Y.Scale, 
+            startPos.X.Scale,
+            startPos.X.Offset + delta.X,
+            startPos.Y.Scale,
             startPos.Y.Offset + delta.Y
         )
     end
 end)
 
-StandaloneCloseBtn.MouseButton1Click:Connect(function() 
-    ClickSound:Play()
+StandaloneCloseBtn.MouseButton1Click:Connect(function()
+    if downPos and (UserInputService:GetMouseLocation() - Vector2.new(downPos.X, downPos.Y)).Magnitude > 10 then
+        return
+    end
+    PlayCloseSound()
     HideMain()
 end)
 
@@ -1314,10 +1324,11 @@ local function UpdateStandaloneClosePosition()
     if Main.Visible then
         local mainPos = Main.AbsolutePosition
         local mainSize = Main.AbsoluteSize
-        StandaloneCloseFrame.Size = UDim2.new(0, 33, 0, TopBar.AbsoluteSize.Y)
+        local buttonHeight = math.max(24, TopBar.AbsoluteSize.Y - 6)
+        StandaloneCloseFrame.Size = UDim2.new(0, 40, 0, buttonHeight)
         StandaloneCloseFrame.Position = UDim2.fromOffset(
             mainPos.X + mainSize.X - StandaloneCloseFrame.AbsoluteSize.X - 12,
-            TopBar.AbsolutePosition.Y
+            TopBar.AbsolutePosition.Y + (TopBar.AbsoluteSize.Y - buttonHeight) * 0.5
         )
     end
 end
@@ -2196,7 +2207,6 @@ end
             DraggerStroke.Color = Settings.Accent
             DraggerStroke.Thickness = 1.5
 
-            local UserInputService = game:GetService("UserInputService")
             local Hue, Sat, Val = Color3.toHSV(Config.Color)
             
             local function UpdateColor(fromInput)
@@ -2603,4 +2613,3 @@ end)
 end
 
 return Zyqril
-
